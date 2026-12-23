@@ -65,7 +65,7 @@ function listFor() {
     if (S.tab === 'next') return e.start > today;
     if (S.tab === 'day') return e.start <= S.day && e.end >= S.day;
     if (e.start > today || e.end < today) return false;
-    return S.tab === 'now' || Data.days(today, e.end) <= 14;
+    return S.tab === 'now' || (!e.perm && Data.days(today, e.end) <= 14);
   });
 }
 function select() {
@@ -76,7 +76,7 @@ function select() {
   const by = {
     end: (a, b) => a.end.localeCompare(b.end), new: (a, b) => b.start.localeCompare(a.start), soon: (a, b) => a.start.localeCompare(b.start),
     title: (a, b) => a.title.localeCompare(b.title, 'fr'), near: (a, b) => far(a) - far(b),
-    big: (a, b) => (b.place === 'big') - (a.place === 'big') || a.end.localeCompare(b.end)
+    big: (a, b) => (b.place === 'big') - (a.place === 'big') || !!a.perm - !!b.perm || a.end.localeCompare(b.end)
   };
   l.sort(by[S.sort]);
   if (S.tab === 'mine') l.sort((a, b) => rank(a) - rank(b));
@@ -93,6 +93,7 @@ function when(e) {
     if (e.start === e.end) return ['Le ' + nice(e.start)];
     return [`Dès le ${nice(e.start)}${d <= 60 ? d === 1 ? ' (demain)' : ` (dans ${d} jours)` : ''}`];
   }
+  if (e.perm) return ['Exposition permanente'];
   const d = Data.days(today, e.end);
   if (d === 0) return ['Dernier jour', 1];
   if (d <= 14) return [d === 1 ? 'Jusqu’à demain' : `Encore ${d} jours`, 1];

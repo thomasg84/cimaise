@@ -44,7 +44,7 @@ const Data = (() => {
   function kind(title, start, end) {
     const t = plain(title).replace(/l[’' ]?atelier des lumieres/g, '').replace(/^[^a-z0-9]+/, '');
     if (days(start, end) < 1) return 'act';
-    if (/^expo/.test(t)) return 'expo';
+    if (/^expo/.test(t) && !/visites? guidees?$/.test(t.trim())) return 'expo';
     return ACT.test(t) ? 'act' : 'expo';
   }
   function place(name) {
@@ -114,7 +114,7 @@ const Data = (() => {
   function merge(paris, agenda) {
     const out = [];
     const prep = e => {
-      e.kind = kind(e.title, e.start, e.end); e.place = place(e.venue); e.arr = arr(e.zip);
+      e.kind = kind(e.title, e.start, e.end); e.place = place(e.venue); e.perm = /(exposition|collections?) permanentes?/.test(plain(e.title)); e.arr = arr(e.zip);
       e.V = words(e.venue); e.T = words(e.title); for (const w of e.V) e.T.delete(w);
       e.find = plain([e.title, e.venue, e.lead, e.street, e.tags.join(' ')].join(' '));
       return e;
