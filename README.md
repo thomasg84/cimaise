@@ -14,7 +14,7 @@ Sur Android : ouvrir l'adresse dans Chrome, puis menu > Installer l'application.
 ## Fichiers
 
 - `data.js` : sources, nettoyage, tri expos / ateliers, dédoublonnage
-- `app.js` : affichage, filtres, carte, fiche, liste
+- `app.js` : écrans (accueil, carte, calendrier, liste), filtres, fiche
 - `sw.js` : fonctionnement hors ligne
 - `vendor/` : Leaflet et la police Familjen Grotesk, avec leurs licences
 

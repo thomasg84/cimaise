@@ -134,9 +134,37 @@ const Data = (() => {
     }
     return out;
   }
+  // Jours et heures d'ouverture tirés du texte « Dates et horaires » de la Ville de Paris.
+  const WD = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const MO = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+  function rules(e) {
+    if (e._r) return e._r;
+    const D = '(?:\\w+ )?(\\d{1,2})(?:er)? (\\w+) (\\d{4})', r = [], shut = [];
+    const day = (d, m, y) => { const k = MO.indexOf(m); return k < 0 ? '' : `${y}-${String(k + 1).padStart(2, '0')}-${d.padStart(2, '0')}`; };
+    let from = '', to = '9999', last = null, m;
+    for (const line of plain(e.hours).split('\n').map(s => s.trim()).filter(Boolean)) {
+      if (m = line.match(new RegExp('^du ' + D + ' au ' + D))) { from = day(m[1], m[2], m[3]); to = day(m[4], m[5], m[6]) || '9999'; last = null; }
+      else if (m = line.match(new RegExp('^ferme.* ' + D))) shut.push(day(m[1], m[2], m[3]));
+      else if (m = line.match(new RegExp('^le ' + D))) { const d = day(m[1], m[2], m[3]); r.push(last = { from: d, to: d, days: WD, h: [] }); }
+      else if (/^(dimanche|lundi|mardi|mercredi|jeudi|vendredi|samedi)(, ?\w+)*$/.test(line)) r.push(last = { from, to, days: line.split(/, ?/), h: [] });
+      else if (last && (m = line.match(/^de (\d{1,2})h(\d{2}) a (\d{1,2})h(\d{2})/))) { const t = (h, n) => +h + 'h' + (n === '00' ? '' : n); last.h.push(t(m[1], m[2]) + ' à ' + t(m[3], m[4])); }
+    }
+    const out = { r, shut };
+    Object.defineProperty(e, '_r', { value: out, enumerable: false });
+    return out;
+  }
+  // false : fermé ce jour-là ; null : inconnu ; texte : horaires.
+  function hoursOn(e, d) {
+    const { r, shut } = rules(e);
+    if (shut.includes(d)) return false;
+    if (!r.length) return null;
+    const w = WD[new Date(d + 'T12:00').getDay()], hit = r.filter(x => x.from <= d && d <= x.to && x.days.includes(w));
+    return hit.length ? [...new Set(hit.flatMap(x => x.h))].slice(0, 2).join(', ') || null : false;
+  }
+  const openOn = (e, d) => hoursOn(e, d) === false ? false : true;
   const load = {
     paris: async () => (await all(PARIS, PARIS_Q)).map(fromParis).filter(Boolean),
     agenda: async () => (await all(AGENDA, AGENDA_Q)).map(fromAgenda).filter(Boolean)
   };
-  return { load, merge, plain, days };
+  return { load, merge, plain, days, hoursOn, openOn };
 })();
