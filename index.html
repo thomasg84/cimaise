@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cimaise</title>
+<meta name="description" content="Les expositions parisiennes, en cours et à venir, au même endroit.">
+<meta name="theme-color" content="#20408a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <h1>Cimaise</h1>
+      <button id="refresh" class="ghost" aria-label="Actualiser les données">Actualiser</button>
+    </div>
+    <label class="search"><span class="sr">Rechercher</span>
+      <input id="q" type="search" placeholder="Artiste, musée, titre…" autocomplete="off" enterkeyhint="search"></label>
+    <nav id="tabs" aria-label="Période"></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="filters">
+    <label id="dateBox" hidden>Ouvertes le <input id="day" type="date"></label>
+    <button id="free" class="chip" aria-pressed="false">Gratuit</button>
+    <select id="place" aria-label="Type de lieu"></select>
+    <select id="arr" aria-label="Arrondissement"></select>
+    <select id="theme" aria-label="Thème"></select>
+    <button id="acts" class="chip" aria-pressed="false">+ Ateliers et visites</button>
+    <button id="reset" class="link" hidden>Effacer les filtres</button>
+  </div>
+  <div id="tools">
+    <p id="count" role="status"></p>
+    <select id="sort" aria-label="Trier">
+      <option value="big">Grands lieux d’abord</option>
+      <option value="end">Fin la plus proche</option>
+      <option value="new">Ouverture récente</option>
+      <option value="soon">Ouverture la plus proche</option>
+      <option value="near">Près de moi</option>
+      <option value="title">Titre A–Z</option>
+    </select>
+    <button id="mapBtn" class="chip" aria-pressed="false">Carte</button>
+  </div>
+  <p id="notice" role="alert" hidden></p>
+  <div id="map" hidden></div>
+  <ul id="list"></ul>
+  <div id="more"></div>
+  <footer>
+    <p id="fresh"></p>
+    <p>Données : <a href="https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/" target="_blank" rel="noopener">Que faire à Paris, Ville de Paris</a> et <a href="https://public.opendatasoft.com/explore/dataset/evenements-publics-openagenda/" target="_blank" rel="noopener">OpenAgenda</a>. Vérifiez les horaires auprès du lieu avant de vous déplacer.</p>
+  </footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div id="sheetBody"></div></dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
