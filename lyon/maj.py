@@ -182,7 +182,7 @@ def maclyon():
 
 
 # ---- rapprochement avec la liste ----
-VIDES = set('exposition expositions expo expos lyon musee les des une the avec sur dans par pour est son ses que quand'.split())
+VIDES = set('exposition expositions expo expos lyon musee les des une the avec sur dans par pour est son ses que quand art contemporain collection'.split())
 
 
 def mots(t):
@@ -190,10 +190,10 @@ def mots(t):
 
 
 def meme(e, f):
-    if f['url'] in e.get('vu', {}) or f['url'] == e['url']: return True
+    if e['start'] > f['fin'] or f['debut'] > e['end']: return False
     a, b = mots(e['title']), mots(f['titre'])
     n, m = len(a & b), min(len(a), len(b))
-    if not (n >= 2 or (n == 1 and len(a) == len(b) == 1)) or n / m < .6: return False
+    if not (n >= 2 or (n == m == 1 and (len(a) == len(b) or e['end'] == f['fin']))) or n / m < .6: return False
     return e.get('zip') == f.get('cp') or not f.get('cp') or not e.get('zip')
 
 
@@ -251,7 +251,7 @@ def principal():
     for f in lues:
         if f['fin'] < jour: continue
         vu = f['debut'] + '/' + f['fin']
-        e = next((e for e in expos if meme(e, f)), None)
+        e = next((e for e in expos if f['url'] == e['url'] or f['url'] in e.get('vu', {})), None) or next((e for e in expos if meme(e, f)), None)
         if not e:
             e = nouvelle(f, expos)
             expos.append(e)
