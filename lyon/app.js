@@ -28,7 +28,7 @@ async function writeCache(d) { try { await (await caches.open(CACHE)).put('event
 let raw = null, busy = false;
 function use(d) {
   raw = d; events = Data.merge(d.list || [], d.open || []); draw();
-  $('fresh').textContent = `Liste vérifiée le ${nice(d.updated, 1)}.` + (Data.days(d.updated, today) > 21 ? ' Elle date un peu : confirmez les dates auprès du lieu.' : '');
+  $('fresh').textContent = `Liste mise à jour le ${nice(d.updated, 1)}.` + (Data.days(d.updated, today) > 21 ? ' Elle date un peu : confirmez les dates auprès du lieu.' : '');
 }
 const warn = t => { $('notice').textContent = t; $('notice').hidden = !t; };
 async function refresh() {
