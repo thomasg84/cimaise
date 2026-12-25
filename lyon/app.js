@@ -11,7 +11,7 @@ const at = s => new Date(s + 'T12:00');
 const plus = (s, n) => { const d = at(s); d.setDate(d.getDate() + n); return iso(d); };
 let today = iso(new Date());
 const nice = (s, year) => at(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', ...(year || (s.slice(0, 4) !== today.slice(0, 4) && Data.days(today, s) > 300) ? { year: 'numeric' } : {}) }).replace(/^1 /, '1er ');
-const short = s => at(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).replace(/^1 /, '1er ');
+const short = s => at(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', ...(Data.days(today, s) > 300 ? { year: 'numeric' } : {}) }).replace(/^1 /, '1er ');
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 
 const none = () => ({ free: false, open: false, acts: false, place: [], theme: [], arr: [] });
@@ -238,7 +238,7 @@ ${addr || e.venue ? `<div class="line two"><span>${esc([e.venue, addr].filter(Bo
 ${line('Tarif', e.priceText && !(range && e.priceText.length < 26) ? esc(e.priceText) : '')}${line('Réservation', e.needBook ? 'Obligatoire' : '')}${line('Public', e.audience && e.audience !== 'Tout public.' ? esc(e.audience) : '')}
 ${e.desc ? `<details class="line"><summary>En savoir plus</summary>${e.desc.split(/\n{2,}/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</details>` : ''}
 ${line('Accessibilité', esc(cap((e.access || []).join(', '))))}${line('Thèmes', esc((e.tags || []).join(', ')))}${line('Contact', esc([e.phone, e.mail].filter(Boolean).join('\n')))}
-${line('Source', [e.url ? a(e.url, esc(e.src)) : esc(e.src), ...(e.also || []).map(x => a(x.url, esc(x.src)))].join('\n'))}
+${line('Source', [e.url ? a(e.url, esc(e.src)) : esc(e.src), ...(e.also || []).map(x => x.url ? a(x.url, esc(x.src)) : esc(x.src))].join('\n'))}
 <button class="seen" data-seen="${esc(e.id)}" aria-pressed="${seen}">${seen ? ico('check') + 'Déjà vue' : 'J’y suis allé'}</button>${e.img && e.credit ? `<p class="credit">Visuel : ${esc(e.credit)}</p>` : ''}</div>
 <div class="cta">${mark(e, '')}${site ? `<a class="go" href="${esc(site)}" target="_blank" rel="noopener noreferrer">${e.book && e.needBook && e.end >= today ? 'Réserver' : 'Voir le site'}</a>` : ''}</div>`;
 }
