@@ -25,5 +25,6 @@ Fond de carte © OpenStreetMap.
 Le dossier `lyon/` contient une version indépendante pour Lyon et ses environs : https://thomasg84.github.io/cimaise/lyon/
 
 - `lyon/expos.json` : liste relevée (titres, dates, lieux, liens) sur Visiter Lyon et les sites des lieux. `updated` indique la date du relevé.
+- `lyon/verifier.py` : contrôle la liste avant chaque publication.
 - DATAtourisme (data.gouv.fr) complète cette liste en direct dans le navigateur.
 - Les distances sont calculées depuis Brignais, à vol d'oiseau.
