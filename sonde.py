@@ -6,15 +6,13 @@ def g(u):
         with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA,'Accept-Language':'fr'}),timeout=30) as r: return r.status,r.read().decode('utf-8','replace')
     except urllib.error.HTTPError as e: return e.code,''
     except Exception as e: return type(e).__name__,''
-for u in ['https://www.visiterlyon.com/robots.txt','https://www.lyon.fr/agenda','https://museedesconfluences.fr/fr/expositions/expositions-temporaires','https://www.mba-lyon.fr/fr/','https://www.mac-lyon.com/fr/expositions','https://lugdunum.grandlyon.com/fr/','https://www.gadagne-lyon.fr/','https://www.chrd.lyon.fr/','https://tabular-api.data.gouv.fr/api/resources/5b3c2cee-44b7-48bd-b4e8-439a03ff6cd2/data/?page_size=1','https://data.geopf.fr/geocodage/search?q=lyon&limit=1']:
-    h='/'.join(u.split('/')[:3]);rs,rt=g(h+'/robots.txt');p=urllib.robotparser.RobotFileParser();p.parse(rt.splitlines())
-    s,t=g(u);print('SONDE',s,len(t),'robots',rs,p.can_fetch(UA,u) if rt else '-',u)
-v={}
-for n in range(0,40):
-    s,t=g(f'https://www.lyon.fr/agenda?page={n}')
-    if s!=200: print('SONDE page',n,s);break
-    l=re.findall(r'href="(/evenement/[^"?#]+)"',t)
-    if not l: print('SONDE fin',n);break
-    for x in l: v[x]=1
-e=[x for x in v if '/exposition/' in x];print('SONDE lyon.fr',len(v),'evenements',len(e),'expos')
-for x in e: print('SONDE',x)
+
+from maj import Page
+def d(u,a=0,b=400,f=None):
+    st,t=g(u);S=Page(t).suite;print('SONDE ==',u,st,len(S))
+    print('SONDE',' ¦ '.join((k[0]+':' if k!='texte' else '')+v[:170] for k,v in S[a:b] if k!='lien' or not f or f in v))
+d('https://www.lyon.fr/agenda',0,900,'/evenement/')
+for x in ['dans-ma-boite-dents-hillary-benkemoun-korkut','le-parc-de-la-tete-dor-patrimoine-vivant','carte-blanche-la-compagnie','musee-sentimental','le-musee-lumiere','lescadron-bleu-une-epopee-feminine']: d('https://www.lyon.fr/evenement/exposition/'+x,0,700,'http')
+d('https://museedesconfluences.fr/fr/expositions/expositions-temporaires',0,600,'temporaires/')
+d('https://museedesconfluences.fr/fr/expositions/expositions-temporaires?state=163',0,600,'temporaires/')
+d('https://www.mac-lyon.com/fr/expositions',0,500,'/fr/')
