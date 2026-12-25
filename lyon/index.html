@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cimaise Lyon</title>
+<meta name="apple-mobile-web-app-title" content="Cimaise Lyon">
+<meta name="description" content="Les expositions à Lyon et autour, en cours et à venir.">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1 class="sr">Cimaise, les expositions à Lyon</h1>
+<header id="top"><div class="wrap">
+  <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="sr">Rechercher</span>
+    <input id="q" type="search" placeholder="Artiste, musée, titre" autocomplete="off" enterkeyhint="search"></label>
+  <button id="filterBtn" aria-label="Filtrer"><svg class="i"><use href="#i-filter"/></svg><b id="badge" hidden></b></button>
+</div></header>
+<p id="notice" class="wrap" role="alert" hidden></p>
+<main id="main" class="wrap"></main>
+<section id="mapView" aria-label="Carte" hidden>
+  <div id="map"></div>
+  <div id="mapChips"></div>
+  <button id="locate" aria-label="Centrer sur Brignais"><svg class="i"><use href="#i-home"/></svg></button>
+  <div id="spot" hidden></div>
+</section>
+<footer id="foot" class="wrap">
+  <details class="install" id="install"><summary>Installer l’appli sur le téléphone</summary>
+    <p><b>iPhone</b> : ouvrez cette page dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».</p>
+    <p><b>Android</b> : ouvrez cette page dans Chrome, touchez le menu ⋮, puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».</p></details>
+  <p><span id="fresh"></span> <button id="refresh" class="link">Actualiser</button></p>
+  <p>Dates et lieux relevés sur <a href="https://www.visiterlyon.com/sortir/l-agenda/expositions" target="_blank" rel="noopener">Visiter Lyon</a>, les sites des lieux et <a href="https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques" target="_blank" rel="noopener">DATAtourisme</a>. Vérifiez les horaires auprès du lieu avant de vous déplacer. Distances depuis Brignais, à vol d’oiseau.</p>
+</footer>
+<nav id="nav" aria-label="Navigation"></nav>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<dialog id="filters" aria-labelledby="filtersTitle"></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 00-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+</defs></svg>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
