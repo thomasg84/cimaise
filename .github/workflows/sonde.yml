@@ -1,0 +1,8 @@
+name: Sonde
+on: {push: {branches: [essai-sources]}}
+permissions: {contents: read}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps: [{uses: actions/checkout@v6}, {run: python3 -u sonde.py}]
