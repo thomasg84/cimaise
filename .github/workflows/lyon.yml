@@ -1,0 +1,38 @@
+name: Mise à jour de Cimaise Lyon
+on:
+  schedule:
+    - cron: '43 4 * * 4' # chaque jeudi, 5 h 43 en hiver et 6 h 43 en été
+  workflow_dispatch:
+  push: # essai à blanc quand le programme change
+    branches: [main]
+    paths: ['lyon/maj.py', '.github/workflows/lyon.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: lyon
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Essai à blanc
+        if: github.event_name == 'push'
+        run: python3 lyon/maj.py --essai
+      - name: Mise à jour et contrôle
+        if: github.event_name != 'push'
+        run: |
+          python3 lyon/maj.py
+          python3 lyon/verifier.py
+      - name: Publication
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- lyon/expos.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add lyon/expos.json
+          git commit -m "Lyon : mise à jour du $(TZ=Europe/Paris date +%d/%m/%Y)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

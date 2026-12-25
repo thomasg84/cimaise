@@ -5,7 +5,7 @@ import datetime as D, json, pathlib, subprocess, sys
 
 ICI = pathlib.Path(__file__).parent
 CLES = {'id', 'title', 'start', 'end', 'venue', 'street', 'zip', 'city', 'lat', 'lon', 'place', 'phone', 'week', 'hours', 'shut', 'shutHol',
-        'shutFrom', 'shutTo', 'special', 'price', 'priceText', 'url', 'src', 'site', 'tags', 'kind', 'perm', 'year', 'word', 'about'}
+        'shutFrom', 'shutTo', 'special', 'price', 'priceText', 'url', 'src', 'site', 'tags', 'kind', 'perm', 'year', 'word', 'about', 'vu'}
 err = []
 new = json.loads((ICI / 'expos.json').read_text('utf-8'))
 old = json.loads(subprocess.run(['git', 'show', 'HEAD:lyon/expos.json'], cwd=ICI, capture_output=True, text=True, check=True).stdout)
